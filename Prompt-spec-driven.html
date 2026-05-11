@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Prompt Spec-Driven per Claude</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Georgia", serif;
+      font-size: 1.05em;
+      line-height: 1.7;
+      color: #1a1a1a;
+      background-color: #f7f7f5;
+      max-width: 860px;
+      margin: 60px auto;
+      padding: 0 24px 80px;
+    }
+
+    header {
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 20px;
+      margin-bottom: 48px;
+    }
+
+    header h1 {
+      font-size: 2em;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9em;
+      color: #555;
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-top: 48px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    h3 {
+      font-size: 1.1em;
+      font-weight: bold;
+      font-style: italic;
+      margin-top: 28px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    ul, ol {
+      margin: 12px 0 18px 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+
+    em {
+      font-style: italic;
+    }
+
+    /* Blocco codice / prompt */
+    pre {
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88em;
+      line-height: 1.6;
+      padding: 20px 24px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.9em;
+      background: #ebebeb;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #c0392b;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    /* Box note */
+    .nota {
+      border-left: 4px solid #2563eb;
+      background: #eff6ff;
+      padding: 14px 18px;
+      margin: 24px 0;
+      border-radius: 0 4px 4px 0;
+      font-style: italic;
+      color: #1e3a5f;
+      font-size: 0.97em;
+    }
+
+    .avviso {
+      border-left: 4px solid #dc2626;
+      background: #fef2f2;
+      padding: 14px 18px;
+      margin: 24px 0;
+      border-radius: 0 4px 4px 0;
+      color: #7f1d1d;
+      font-size: 0.97em;
+    }
+
+    .variante {
+      border-left: 4px solid #16a34a;
+      background: #f0fdf4;
+      padding: 14px 18px;
+      margin: 20px 0;
+      border-radius: 0 4px 4px 0;
+      color: #14532d;
+      font-size: 0.97em;
+    }
+
+    /* Tag blocco */
+    .blocco-label {
+      display: inline-block;
+      font-family: "Courier New", monospace;
+      font-size: 0.75em;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      font-size: 0.95em;
+    }
+
+    th {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 9px 14px;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    td {
+      border: 1px solid #ddd;
+      padding: 9px 14px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f0f0ee;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin: 48px 0;
+    }
+
+    footer {
+      margin-top: 64px;
+      font-size: 0.82em;
+      color: #888;
+      text-align: center;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+    }
+
+    @media print {
+      body { background: #fff; max-width: none; margin: 20px; }
+      pre { background: #f5f5f5; color: #000; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1> Prompt Spec-Driven per Claude</h1>
+  <p>Guida operativa per generare documenti di specifiche tecniche destinati a Lovable.ai e strumenti di sviluppo AI</p>
+</header>
+
+<!-- ─────────────────────────────────────────── -->
+<h2>Il principio di base</h2>
+
+<p>Claude produce specifiche di qualità proporzionale al contesto fornito. Un prompt vago produce un documento vago. Il prompt deve trasmettere tre cose: <strong>cosa stai costruendo</strong>, <strong>per chi è pensato</strong> e <strong>cosa deve contenere il documento</strong>.</p>
+
+<!-- ─────────────────────────────────────────── -->
+<h2>Struttura consigliata del prompt</h2>
+
+<p>Dividi il prompt in quattro blocchi distinti.</p>
+
+<h3>Blocco 1 — Ruolo e obiettivo</h3>
+
+<p>Dichiara cosa vuoi ottenere e in che forma. Esempio:</p>
+
+<pre><code>Sei un software architect esperto di SaaS B2B. Genera un documento di
+specifiche tecniche (spec sheet) per uno sviluppatore che userà Lovable.ai
+per implementare un CRM multi-tenant. Il documento deve essere direttamente
+incollabile come God Prompt nella chat di Lovable.</code></pre>
+
+<h3>Blocco 2 — Contesto del progetto</h3>
+
+<p>Descrivi il dominio, non lo stack. Lo stack lo aggiungi dopo. Esempio:</p>
+
+<pre><code>Il CRM gestisce il ciclo di vita completo di un'agenzia: dal primo contatto
+cliente alla fatturazione. Gli utenti appartengono a organizzazioni (tenancy).
+Un utente può essere staff in un'org e cliente in un'altra. I dati sono
+isolati per organizzazione tramite RLS su Supabase.</code></pre>
+
+<h3>Blocco 3 — Vincoli espliciti</h3>
+
+<p>Elenca cosa il documento DEVE e NON DEVE fare. Questa è la parte più trascurata. Esempio:</p>
+
+<pre><code>Il documento deve includere: schema database con nomi colonne e tipi, valori
+esatti degli enum, regole RLS, stack tecnologico con versioni, routing, pattern
+architetturali (hooks, services, components), piano di esecuzione a task atomici.
+
+Non deve includere: spiegazioni per principianti, motivazioni del perché
+dello stack, sezioni filosofiche.</code></pre>
+
+<h3>Blocco 4 — Formato di output</h3>
+
+<p>Specifica la struttura esatta che vuoi. Esempio:</p>
+
+<pre><code>Organizza il documento in sezioni con titoli in maiuscolo separati da linee.
+Ogni sezione deve essere autonoma e re-iniettabile separatamente. Il piano
+di esecuzione usa checkbox markdown (- [ ] / - [x]) con ID numerici
+tipo TASK-1.1.</code></pre>
+
+<!-- ─────────────────────────────────────────── -->
+<h2>Il prompt completo da usare</h2>
+
+<p>Questo è il template consolidato da copiare e adattare:</p>
+
+<pre><code>Sei un software architect esperto di SaaS B2B multi-tenant.
+
+OBIETTIVO
+Genera un documento di specifiche tecniche (God Prompt) per un progetto CRM
+da sviluppare con Lovable.ai. Il documento deve essere direttamente incollabile
+nella chat di Lovable come contesto iniziale.
+
+CONTESTO DEL PROGETTO
+Il CRM gestisce il ciclo di vita di un'agenzia di servizi:
+- Clienti: anagrafica, stato (prospect / attivo / inattivo)
+- Progetti: collegati a clienti, con priorità, budget, scadenze
+- Task: dentro i progetti, con Kanban e drag & drop
+- Fatture: line items, PDF, stati (bozza / inviata / pagata)
+- Dashboard: KPI e grafici ricavi
+- Multi-tenancy: dati isolati per organizzazione via RLS
+- Ruoli: superadmin | owner | admin | member | client
+
+STACK TECNICO
+React 18 + TypeScript + Vite + Tailwind CSS + shadcn/ui
+Supabase (PostgreSQL + Auth + Storage + Edge Functions)
+TanStack Query v5, React Hook Form + Zod, @dnd-kit, recharts,
+react-pdf/renderer, react-router-dom v6
+
+COSA INCLUDERE OBBLIGATORIAMENTE
+1. Schema database: tabelle, colonne, tipi, foreign key, enum con valori esatti
+2. Funzioni RPC disponibili (is_org_member, invite_user, ecc.)
+3. Routing completo con guard (ProtectedRoute, SuperadminRoute)
+4. Pattern architetturali: hooks / services / components
+5. Regole critiche: organization_id obbligatorio, RLS awareness,
+   sicurezza cache auth, file su Storage mai nel DB
+6. Design system: colori, layout sidebar, pattern componenti
+7. Piano di esecuzione per fasi con task atomici e checkbox
+
+FORMATO
+- Sezioni in MAIUSCOLO separate da linee orizzontali
+- Ogni sezione autonoma e re-iniettabile separatamente
+- Task con ID numerici (TASK-1.1, TASK-2.3, ecc.) e checkbox
+- Nessuna spiegazione per principianti
+- Nessuna motivazione filosofica dello stack
+- Solo istruzioni operative dirette</code></pre>
+
+<!-- ─────────────────────────────────────────── -->
+<h2>Tre varianti per affinare l'output</h2>
+
+<p>Se il risultato è troppo generico, aggiungi questo in fondo al prompt:</p>
+
+<div class="variante">
+  <strong>Variante 1 — Forzare il ragionamento sul dominio</strong><br><br>
+  <em>"Prima di scrivere il documento, elenca i 5 punti di ambiguità che potresti avere sullo schema o sui requisiti. Poi procedi."</em><br><br>
+  Questo forza Claude a ragionare sul dominio prima di generare, riducendo le parti vaghe.
+</div>
+
+<div class="variante">
+  <strong>Variante 2 — Progetto già esistente (non da zero)</strong><br><br>
+  <em>"Ho già il codice parzialmente implementato. Adatta il documento allo stato attuale: la Fase 1 è completata (scaffold, auth, layout, routing). Le fasi successive partono da dove il codice si trova ora."</em>
+</div>
+
+<div class="variante">
+  <strong>Variante 3 — Documento modulare per sessioni multiple</strong><br><br>
+  <em>"Aggiungi una sezione finale 'Note di re-injection' che spiega quali sezioni riusare quando la sessione Lovable perde il contesto."</em>
+</div>
+
+<!-- ─────────────────────────────────────────── -->
+<h2>Perché il Blocco 3 è il più importante</h2>
+
+<p>La qualità dello spec sheet dipende quasi interamente dalla qualità dei <strong>vincoli espliciti</strong>. Più sei preciso su cosa NON vuoi, meno Claude produce testo di riempimento.</p>
+
+<table>
+  <tr>
+    <th>Senza vincoli espliciti</th>
+    <th>Con vincoli espliciti</th>
+  </tr>
+  <tr>
+    <td>Sezioni motivazionali sul perché dello stack</td>
+    <td>Solo schema + regole operative</td>
+  </tr>
+  <tr>
+    <td>Spiegazioni per principianti su React Query</td>
+    <td>Pattern d'uso diretto: useQuery / useMutation</td>
+  </tr>
+  <tr>
+    <td>Enum incompleti o inventati</td>
+    <td>Valori esatti estratti dal codice reale</td>
+  </tr>
+  <tr>
+    <td>Piano di esecuzione vago ("implementa il CRM")</td>
+    <td>Task atomici con ID numerici e checkbox</td>
+  </tr>
+  <tr>
+    <td>Documento monolitico non re-iniettabile</td>
+    <td>Sezioni autonome separabili</td>
+  </tr>
+</table>
+
+<div class="avviso">
+  <strong>Errore frequente:</strong> chiedere a Claude di "generare le specifiche tecniche del progetto" senza specificare il formato di output. Claude produce un documento ben scritto ma inutilizzabile come God Prompt perché include narrativa, spiegazioni e sezioni che Lovable non sa come interpretare come istruzioni operative.
+</div>
+
+<div class="nota">
+  <strong>Regola pratica:</strong> se il documento che Claude genera può essere letto con piacere da un non-tecnico, è troppo narrativo per essere un God Prompt efficace. Deve essere quasi scomodo da leggere — denso, tecnico, diretto.
+</div>
+
+<!-- ─────────────────────────────────────────── -->
+<hr>
+
+<footer>
+  Documento generato da Claude · Progetto Vibe CRM · 2026
+</footer>
+
+</body>
+</html>
