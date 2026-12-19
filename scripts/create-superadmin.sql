@@ -2,7 +2,7 @@
 -- Run this after creating the user via Supabase Dashboard
 
 -- Step 1: Create user via Supabase Dashboard (Authentication > Users)
---   Email: pietro_cam@hotmail.com
+--   Email: superadmin@example.com  (segnaposto: usa il tuo indirizzo e sostituiscilo anche nelle query qui sotto)
 --   Password: scegline una robusta e NON scriverla in questo file
 --   Auto Confirm User: YES
 
@@ -25,7 +25,7 @@ BEGIN
   -- Check if user already exists
   SELECT id INTO v_user_id
   FROM auth.users
-  WHERE email = 'pietro_cam@hotmail.com';
+  WHERE email = 'superadmin@example.com';
 
   -- If user doesn't exist, create it
   IF v_user_id IS NULL THEN
@@ -51,7 +51,7 @@ BEGIN
       gen_random_uuid(),
       'authenticated',
       'authenticated',
-      'pietro_cam@hotmail.com',
+      'superadmin@example.com',
       crypt(current_setting('app.superadmin_password'), gen_salt('bf')),
       NOW(),
       '{"provider":"email","providers":["email"]}',
@@ -97,4 +97,4 @@ SELECT
 FROM auth.users u
 LEFT JOIN public.user_roles ur ON ur.user_id = u.id
 LEFT JOIN public.profiles p ON p.id = u.id
-WHERE u.email = 'pietro_cam@hotmail.com';
+WHERE u.email = 'superadmin@example.com';

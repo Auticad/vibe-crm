@@ -111,6 +111,7 @@ La cache di React Query viene svuotata a ogni login/logout per impedire l'access
 - **RLS attiva su 11 tabelle:** `attachments`, `clients`, `invoice_line_items`, `invoices`, `newsletter_subscriptions`, `organization_members`, `organizations`, `profiles`, `projects`, `tasks`, `user_roles`. L'ultima migrazione definisce 33 policy, 4 delle quali sul bucket di storage degli allegati.
 - Le policy si appoggiano a funzioni del database (`is_org_member`, `has_org_access`, `is_superadmin`) che verificano l'appartenenza all'organizzazione o il ruolo di superadmin.
 - **Test.** `tests/security/rls-policy-enforcement.property.test.ts` verifica, con test property-based (fast-check), che un utente non superadmin non riceva risultati dalla tabella `organizations`. Di default il test usa un Supabase locale (`http://127.0.0.1:54321`, avviabile con `supabase start`); se `VITE_SUPABASE_URL` è impostata punta invece a quel progetto, quindi per i test usa un'istanza locale e non quella reale.
+- **Chiavi dimostrative nei test.** I token JWT presenti in `playwright.config.ts` e nei file di test (campo `iss` uguale a `supabase-demo`) sono le chiavi standard dell'istanza locale di Supabase avviata con `supabase start`: sono pubbliche nella documentazione di Supabase e non danno accesso a progetti reali.
 
 ---
 
@@ -130,7 +131,7 @@ npm run test:ui      # Dashboard UI dei test
 
 ## Origine del progetto
 
-Il codice è stato generato da me durante un corso online, con un flusso di lavoro spec-driven assistito da strumenti di IA: le specifiche sono in `.kiro/`, gli agenti di supporto in `.claude/`. I dati e gli utenti di prova sono fittizi.
+Questo repository è una copia didattica del progetto del corso `hidran/hidran-vibe-crm` ([github.com/hidran/hidran-vibe-crm](https://github.com/hidran/hidran-vibe-crm)): quasi tutto il codice (`src/`, `tests/`, `supabase/`, `.kiro/`, `.claude/`) è identico all'originale. Le modifiche di questa copia riguardano sicurezza e documentazione: `.env` fuori dal repository con `.env.example`, nessuna password negli script, segnaposto al posto dell'email del superadmin, commenti sulle chiavi dimostrative dei test e questo README. Il flusso di lavoro è spec-driven assistito da strumenti di IA: le specifiche sono in `.kiro/`, gli agenti di supporto in `.claude/`. I dati e gli utenti di prova sono fittizi.
 
 ---
 
@@ -155,4 +156,4 @@ Pietro Cammise · [pietro_cam@hotmail.com](mailto:pietro_cam@hotmail.com) · [li
 
 ## Licenza
 
-MIT — vedi [LICENSE.txt](LICENSE.txt)
+Il progetto originale dichiara la licenza MIT nel proprio README, ma il suo repository non include un file di licenza. Questa copia ha scopo didattico: per riutilizzare il codice verifica i termini con l'autore dell'originale.

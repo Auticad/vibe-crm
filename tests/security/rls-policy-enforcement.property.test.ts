@@ -129,7 +129,7 @@ describe('RLS Policy Enforcement Property Tests', () => {
 
     // Sign in as superadmin using anon client
     const { data: superadminAuth, error: authError } = await anonClient.auth.signInWithPassword({
-      email: process.env.SUPERADMIN_EMAIL ?? 'pietro_cam@hotmail.com',
+      email: process.env.SUPERADMIN_EMAIL ?? 'superadmin@example.com',
       password: process.env.SUPERADMIN_PASSWORD,
     });
 

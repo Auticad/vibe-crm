@@ -12,7 +12,7 @@ SELECT
 FROM auth.users u
 LEFT JOIN public.user_roles ur ON ur.user_id = u.id
 LEFT JOIN public.profiles p ON p.id = u.id
-WHERE u.email = 'pietro_cam@hotmail.com';
+WHERE u.email = 'superadmin@example.com';
 
 -- Count organizations
 SELECT 'Organizations' as entity, COUNT(*) as count FROM public.organizations;

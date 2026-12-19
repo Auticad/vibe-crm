@@ -2,7 +2,7 @@
 
 # Credenziali del superadmin: la password NON va scritta in questo file.
 #   export SUPERADMIN_PASSWORD='...'   (evita apici e il carattere $)
-SUPERADMIN_EMAIL="${SUPERADMIN_EMAIL:-pietro_cam@hotmail.com}"
+SUPERADMIN_EMAIL="${SUPERADMIN_EMAIL:-superadmin@example.com}"
 if [ -z "${SUPERADMIN_PASSWORD:-}" ]; then
     echo "❌ Imposta prima la variabile SUPERADMIN_PASSWORD (non committarla)."
     exit 1

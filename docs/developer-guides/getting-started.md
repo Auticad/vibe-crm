@@ -72,7 +72,7 @@ You should see:
 
 The project includes seeded test data with a superadmin user:
 
-**Email:** `pietro_cam@hotmail.com`
+**Email:** `superadmin@example.com`
 **Password:** la password che scegli tu (variabile `SUPERADMIN_PASSWORD`, non scriverla nel repository)
 
 This user has:
