@@ -6,8 +6,8 @@ The database has been seeded with a superadmin user and fake data for testing.
 
 ## 🔐 Superadmin Credentials
 
-**Email:** `hidran@gmail.com`  
-**Password:** `Hidran.123`
+**Email:** `pietro_cam@hotmail.com`  
+**Password:** la password che scegli tu (variabile `SUPERADMIN_PASSWORD`, non scriverla nel repository)
 
 This user has full superadmin access to the entire system and can manage all organizations.
 
@@ -111,7 +111,7 @@ To verify the data was created correctly, you can check the database:
 supabase db execute "SELECT * FROM public.organizations;"
 
 # View superadmin user
-supabase db execute "SELECT u.email, ur.role FROM auth.users u JOIN public.user_roles ur ON ur.user_id = u.id WHERE u.email = 'hidran@gmail.com';"
+supabase db execute "SELECT u.email, ur.role FROM auth.users u JOIN public.user_roles ur ON ur.user_id = u.id WHERE u.email = 'pietro_cam@hotmail.com';"
 
 # View organization stats
 supabase db execute "SELECT * FROM public.organization_stats;"

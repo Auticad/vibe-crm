@@ -72,8 +72,8 @@ You should see:
 
 The project includes seeded test data with a superadmin user:
 
-**Email:** `hidran@gmail.com`
-**Password:** `Hidran.123`
+**Email:** `pietro_cam@hotmail.com`
+**Password:** la password che scegli tu (variabile `SUPERADMIN_PASSWORD`, non scriverla nel repository)
 
 This user has:
 - Superadmin access to all organizations

@@ -4,6 +4,36 @@ CRM multi-tenant costruito con React, TypeScript e Supabase. Gestisce clienti, p
 
 ---
 
+## A cosa serve
+
+Vibe CRM è un gestionale per chi lavora per più clienti, per esempio un'agenzia o uno studio professionale. Tiene in un unico posto clienti, progetti, attività e fatture. Più organizzazioni (i *tenant*) possono usare la stessa applicazione senza mai vedere i dati l'una dell'altra: l'isolamento è garantito dal database, non dall'interfaccia.
+
+### Percorso tipico
+
+1. **Accesso.** Ci si registra o si accede con email e password dalla pagina `/auth`.
+2. **Dashboard.** Mostra le statistiche dell'organizzazione e il grafico dei ricavi degli ultimi 12 mesi.
+3. **Clienti.** Anagrafica con contatti, indirizzo e P.IVA; ogni cliente è attivo, inattivo o prospect.
+4. **Progetti.** Ogni progetto è legato a un cliente, con priorità (bassa, media, alta, urgente), stato (pianificazione, attivo, in pausa, completato, annullato), budget e scadenze.
+5. **Task.** Il lavoro si divide in attività, in vista elenco o su una bacheca Kanban con cinque colonne (Backlog, To Do, In Progress, Review, Done): si spostano con il drag and drop.
+6. **Allegati.** A progetti e task si possono allegare file fino a 10 MB: PDF, Word, Excel, testo e immagini (JPG, PNG, GIF, SVG).
+7. **Fatture.** Si crea la fattura con le voci di dettaglio, si scarica il PDF e lo si invia via email al destinatario. Lo stato è *pending*, *sent* o *paid*. L'invio usa una funzione serverless Supabase (`send-invoice`) con il servizio Resend; senza la chiave `RESEND_API_KEY` la funzione non spedisce nulla e aggiorna solo lo stato.
+
+### Ruoli e permessi
+
+I ruoli sono `superadmin`, `owner`, `admin`, `member` e `client`. Dalle policy del database risulta che i membri gestiscono clienti, progetti, task e allegati della propria organizzazione, mentre fatture e gestione dei membri sono riservate agli amministratori. Il **superadmin** vede tutte le organizzazioni e può crearle, modificarle ed eliminarle dalla sezione `/organizations`, accessibile solo a lui.
+
+### Pagine
+
+| Percorso | Contenuto |
+|---|---|
+| `/dashboard` | Statistiche e grafico dei ricavi |
+| `/clients`, `/projects`, `/invoices` | Elenco, creazione e modifica di ciascuna entità |
+| `/tasks`, `/tasks/board` | Task in elenco e in bacheca Kanban |
+| `/users`, `/profile` | Membri dell'organizzazione e profilo personale |
+| `/organizations` | Gestione dei tenant (solo superadmin) |
+
+---
+
 ## Stack
 
 - **Frontend** — React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui
@@ -27,7 +57,7 @@ npm run dev
 
 L'applicazione è disponibile su `http://localhost:5173`.
 
-Configurazione Supabase richiesta: vedi [`docs/SETUP.md`](docs/SETUP.md).
+Servono un progetto Supabase e le variabili del file `.env` (vedi `.env.example`). Per creare l'utente superadmin e i dati di prova: [`docs/SETUP.md`](docs/SETUP.md).
 
 ---
 
@@ -59,10 +89,10 @@ src/
 - Gestione clienti con anagrafica completa (email, telefono, indirizzo, P.IVA, stato)
 - Progetti con priorità, budget, date e collegamento al cliente
 - Task con vista lista e Kanban drag & drop
-- Fatture con voci di dettaglio, export PDF e stati (draft / sent / paid / overdue)
+- Fatture con voci di dettaglio, export PDF, invio via email e stati (pending / sent / paid)
 - Dashboard con KPI e grafico dei ricavi
 - Upload allegati su progetti e task
-- Gestione utenti con ruoli: `superadmin`, `owner`, `admin`, `member`
+- Gestione utenti con ruoli: `superadmin`, `owner`, `admin`, `member`, `client`
 - Tema chiaro / scuro
 
 ---
@@ -108,7 +138,7 @@ Il codice è stato generato da me durante un corso online, con un flusso di lavo
 
 La documentazione completa è nella cartella `/docs`:
 
-- [`docs/SETUP.md`](docs/SETUP.md) — configurazione Supabase e variabili d'ambiente
+- [`docs/SETUP.md`](docs/SETUP.md) — utente superadmin e dati di prova (la password si passa con `SUPERADMIN_PASSWORD`, non è nel repository)
 - [`docs/architecture/overview.md`](docs/architecture/overview.md) — design del sistema
 - [`docs/api/hooks.md`](docs/api/hooks.md) — reference degli hook custom
 - [`docs/testing/TEST_SPECS.md`](docs/testing/TEST_SPECS.md) — specifiche dei test

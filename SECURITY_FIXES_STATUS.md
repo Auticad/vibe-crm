@@ -14,7 +14,7 @@
 - **Migrations**:
   - `20260108000000_rotate_superadmin_credentials.sql`
   - `20260108152424_apply_rotate_credentials.sql`
-- **Change**: Forced password reset for compromised superadmin account (hidran@gmail.com)
+- **Change**: Forced password reset for compromised superadmin account (account superadmin di esempio del corso)
 - **Applied**: January 8, 2026
 - **Action Required**: User must complete password reset flow
 

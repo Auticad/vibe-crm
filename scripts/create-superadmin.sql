@@ -2,8 +2,8 @@
 -- Run this after creating the user via Supabase Dashboard
 
 -- Step 1: Create user via Supabase Dashboard (Authentication > Users)
---   Email: hidran@gmail.com
---   Password: Hidran.123
+--   Email: pietro_cam@hotmail.com
+--   Password: scegline una robusta e NON scriverla in questo file
 --   Auto Confirm User: YES
 
 -- Step 2: After creating the user, get the user_id and run this script
@@ -13,7 +13,11 @@
 -- INSERT INTO public.user_roles (user_id, role)
 -- VALUES ('a1b2c3d4-e5f6-7890-abcd-ef1234567890', 'superadmin');
 
--- For local development with Supabase CLI, you can create the user directly:
+-- For local development you can create the user directly with psql, passing the password as a variable
+-- (it is never stored in this file):
+--   psql "$DATABASE_URL" -v superadmin_password='LA_TUA_PASSWORD' -f scripts/create-superadmin.sql
+SELECT set_config('app.superadmin_password', :'superadmin_password', false);
+
 DO $$
 DECLARE
   v_user_id UUID;
@@ -21,7 +25,7 @@ BEGIN
   -- Check if user already exists
   SELECT id INTO v_user_id
   FROM auth.users
-  WHERE email = 'hidran@gmail.com';
+  WHERE email = 'pietro_cam@hotmail.com';
 
   -- If user doesn't exist, create it
   IF v_user_id IS NULL THEN
@@ -47,11 +51,11 @@ BEGIN
       gen_random_uuid(),
       'authenticated',
       'authenticated',
-      'hidran@gmail.com',
-      crypt('Hidran.123', gen_salt('bf')),
+      'pietro_cam@hotmail.com',
+      crypt(current_setting('app.superadmin_password'), gen_salt('bf')),
       NOW(),
       '{"provider":"email","providers":["email"]}',
-      '{"first_name":"Hidran","last_name":"Admin"}',
+      '{"first_name":"Pietro","last_name":"Cammise"}',
       NOW(),
       NOW(),
       '',
@@ -75,9 +79,9 @@ BEGIN
 
   -- Create profile if it doesn't exist
   INSERT INTO public.profiles (id, first_name, last_name)
-  VALUES (v_user_id, 'Hidran', 'Admin')
+  VALUES (v_user_id, 'Pietro', 'Cammise')
   ON CONFLICT (id) DO UPDATE
-  SET first_name = 'Hidran', last_name = 'Admin';
+  SET first_name = 'Pietro', last_name = 'Cammise';
 
   RAISE NOTICE 'Profile created/updated for user: %', v_user_id;
 END $$;
@@ -93,4 +97,4 @@ SELECT
 FROM auth.users u
 LEFT JOIN public.user_roles ur ON ur.user_id = u.id
 LEFT JOIN public.profiles p ON p.id = u.id
-WHERE u.email = 'hidran@gmail.com';
+WHERE u.email = 'pietro_cam@hotmail.com';

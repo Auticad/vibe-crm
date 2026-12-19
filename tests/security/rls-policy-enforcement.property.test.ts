@@ -120,10 +120,17 @@ describe('RLS Policy Enforcement Property Tests', () => {
   it('Property 9: Superadmin users can access organizations', async () => {
     // Verify that superadmin users CAN access organizations (positive test)
     
+    // La password del superadmin non sta nel repository: passala con SUPERADMIN_PASSWORD
+    // (es. in PowerShell: $env:SUPERADMIN_PASSWORD='...'; npm test)
+    if (!process.env.SUPERADMIN_PASSWORD) {
+      console.warn('SUPERADMIN_PASSWORD non impostata: test positivo saltato');
+      return;
+    }
+
     // Sign in as superadmin using anon client
     const { data: superadminAuth, error: authError } = await anonClient.auth.signInWithPassword({
-      email: 'hidran@gmail.com',
-      password: 'Hidran.123',
+      email: process.env.SUPERADMIN_EMAIL ?? 'pietro_cam@hotmail.com',
+      password: process.env.SUPERADMIN_PASSWORD,
     });
 
     if (authError) {

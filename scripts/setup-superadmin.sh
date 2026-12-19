@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# Credenziali del superadmin: la password NON va scritta in questo file.
+#   export SUPERADMIN_PASSWORD='...'   (evita apici e il carattere $)
+SUPERADMIN_EMAIL="${SUPERADMIN_EMAIL:-pietro_cam@hotmail.com}"
+if [ -z "${SUPERADMIN_PASSWORD:-}" ]; then
+    echo "❌ Imposta prima la variabile SUPERADMIN_PASSWORD (non committarla)."
+    exit 1
+fi
+
 # Script to set up superadmin user and seed fake data
 # This script creates the superadmin user and applies the seed migration
 
@@ -24,14 +32,14 @@ supabase db reset
 
 echo ""
 echo "👤 Creating superadmin user..."
-echo "   Email: hidran@gmail.com"
-echo "   Password: Hidran.123"
+echo "   Email: $SUPERADMIN_EMAIL"
+echo "   Password: (da SUPERADMIN_PASSWORD)"
 echo ""
 
 # Create the user via Supabase Auth
 # Note: This requires the Supabase local instance to be running
 USER_ID=$(supabase db execute "
-  SELECT id FROM auth.users WHERE email = 'hidran@gmail.com';
+  SELECT id FROM auth.users WHERE email = '${SUPERADMIN_EMAIL}';
 " --format csv | tail -n 1)
 
 if [ -z "$USER_ID" ]; then
@@ -61,11 +69,11 @@ if [ -z "$USER_ID" ]; then
         gen_random_uuid(),
         'authenticated',
         'authenticated',
-        'hidran@gmail.com',
-        crypt('Hidran.123', gen_salt('bf')),
+        '${SUPERADMIN_EMAIL}',
+        crypt('${SUPERADMIN_PASSWORD}', gen_salt('bf')),
         NOW(),
         '{\"provider\":\"email\",\"providers\":[\"email\"]}',
-        '{\"first_name\":\"Hidran\",\"last_name\":\"Admin\"}',
+        '{\"first_name\":\"Pietro\",\"last_name\":\"Cammise\"}',
         NOW(),
         NOW(),
         '',
@@ -79,7 +87,7 @@ if [ -z "$USER_ID" ]; then
     
     # Get the user ID
     USER_ID=$(supabase db execute "
-      SELECT id FROM auth.users WHERE email = 'hidran@gmail.com';
+      SELECT id FROM auth.users WHERE email = '${SUPERADMIN_EMAIL}';
     " --format csv | tail -n 1)
 fi
 
@@ -128,8 +136,8 @@ echo ""
 echo "✅ Setup complete!"
 echo ""
 echo "🎉 You can now log in with:"
-echo "   Email: hidran@gmail.com"
-echo "   Password: Hidran.123"
+echo "   Email: $SUPERADMIN_EMAIL"
+echo "   Password: (da SUPERADMIN_PASSWORD)"
 echo ""
 echo "📝 Organizations created:"
 echo "   1. Acme Corporation (acme-corp)"
