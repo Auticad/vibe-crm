@@ -28,3 +28,12 @@ supabase/.temp
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Variabili d'ambiente locali: non committare mai
+.env
+.env.*
+!.env.example
+
+# Report dei test generati
+playwright-report/
+test-results/

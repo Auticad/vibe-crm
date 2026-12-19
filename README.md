@@ -20,6 +20,8 @@ CRM multi-tenant costruito con React, TypeScript e Supabase. Gestisce clienti, p
 
 ```bash
 npm install
+cp .env.example .env    # in PowerShell: Copy-Item .env.example .env
+# apri .env e inserisci URL e chiave pubblicabile del tuo progetto Supabase
 npm run dev
 ```
 
@@ -73,6 +75,15 @@ La cache di React Query viene svuotata a ogni login/logout per impedire l'access
 
 ---
 
+## Sicurezza e RLS
+
+- **Chiave pubblicabile.** Il client usa solo la chiave pubblicabile (`anon`) di Supabase, pensata per stare nel browser e senza privilegi speciali. La protezione dei dati non dipende dal segreto della chiave ma dalle policy RLS. I valori stanno nel file `.env`, che non è nel repository: si parte da `.env.example`.
+- **RLS attiva su 11 tabelle:** `attachments`, `clients`, `invoice_line_items`, `invoices`, `newsletter_subscriptions`, `organization_members`, `organizations`, `profiles`, `projects`, `tasks`, `user_roles`. L'ultima migrazione definisce 33 policy, 4 delle quali sul bucket di storage degli allegati.
+- Le policy si appoggiano a funzioni del database (`is_org_member`, `has_org_access`, `is_superadmin`) che verificano l'appartenenza all'organizzazione o il ruolo di superadmin.
+- **Test.** `tests/security/rls-policy-enforcement.property.test.ts` verifica, con test property-based (fast-check), che un utente non superadmin non riceva risultati dalla tabella `organizations`. Di default il test usa un Supabase locale (`http://127.0.0.1:54321`, avviabile con `supabase start`); se `VITE_SUPABASE_URL` è impostata punta invece a quel progetto, quindi per i test usa un'istanza locale e non quella reale.
+
+---
+
 ## Script disponibili
 
 ```bash
@@ -87,6 +98,12 @@ npm run test:ui      # Dashboard UI dei test
 
 ---
 
+## Origine del progetto
+
+Il codice è stato generato da me durante un corso online, con un flusso di lavoro spec-driven assistito da strumenti di IA: le specifiche sono in `.kiro/`, gli agenti di supporto in `.claude/`. I dati e gli utenti di prova sono fittizi.
+
+---
+
 ## Documentazione
 
 La documentazione completa è nella cartella `/docs`:
@@ -96,7 +113,7 @@ La documentazione completa è nella cartella `/docs`:
 - [`docs/api/hooks.md`](docs/api/hooks.md) — reference degli hook custom
 - [`docs/testing/TEST_SPECS.md`](docs/testing/TEST_SPECS.md) — specifiche dei test
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — guida per i contributori
-- [`descrizione.md`](descrizione.md) — analisi tecnica dettagliata del progetto
+- [`Descrizione-progetto.md`](Descrizione-progetto.md) — analisi tecnica dettagliata del progetto
 
 ---
 
@@ -108,4 +125,4 @@ Pietro Cammise · [pietro_cam@hotmail.com](mailto:pietro_cam@hotmail.com) · [li
 
 ## Licenza
 
-MIT — vedi [LICENSE](LICENSE)
+MIT — vedi [LICENSE.txt](LICENSE.txt)
